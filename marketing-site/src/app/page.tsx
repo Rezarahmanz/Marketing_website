@@ -17,36 +17,6 @@ export default function Home() {
       linkedin: "",
       image: "/reza.jpeg",
     },
-    {
-      name: "Nima Akhlaghi, PhD",
-      role: "Research, Compliance & Regulatory Lead",
-      linkedin: "",
-      image: "/nima.jpeg",
-    },
-    {
-      name: "Prof. Nassir Navab, PhD",
-      role: "Chief Scientific Officer",
-      linkedin: "",
-      image: "/hedi.png",
-    },
-    {
-      name: "Amir Ameri",
-      role: "Business Development Lead",
-      linkedin: "",
-      image: "/amir.jpeg",
-    },
-    {
-      name: "Amir Tehrani",
-      role: "Senior Executive Advisor",
-      linkedin: "",
-      image: "/amir-tehrani.jpeg",
-    },
-    {
-      name: "Naz Moini",
-      role: "Regulatory Advisor",
-      linkedin: "",
-      image: "/naz.jpeg",
-    },
   ];
 
   const getInitials = (fullName: string) => {
