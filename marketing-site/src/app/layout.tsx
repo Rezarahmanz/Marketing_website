@@ -1,39 +1,43 @@
-import type { Metadata } from "next";
-import { Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const alliance = localFont({
-  variable: "--font-alliance",
+// Self-hosted, SIL Open Font License (see ./fonts/OFL-*.txt).
+const spectral = localFont({
+  variable: "--font-spectral",
   display: "swap",
   src: [
-    {
-      path: "../../public/fonts/AllianceNo2-Light.ttf",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/AllianceNo2-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/AllianceNo2-Medium.ttf",
-      weight: "500",
-      style: "normal",
-    },
+    { path: "./fonts/spectral-latin-200-normal.woff2", weight: "200", style: "normal" },
+    { path: "./fonts/spectral-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/spectral-latin-400-normal.woff2", weight: "400", style: "normal" },
   ],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const hanken = localFont({
+  variable: "--font-hanken",
+  display: "swap",
+  src: [{ path: "./fonts/hanken-grotesk-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
 });
 
+const description =
+  "UltraAI is building autonomous AI physicians, trained on synthetic patients generated from the first principles of biology and physics.";
+
 export const metadata: Metadata = {
-  title: "Ultra AI — Radiology 2.0: AI‑Native Operating System for Radiology",
-  description:
-    "Agentic AI that assists segmentation, QC, and report drafting. UltraRad + UltraViewer help radiology centers expand capacity. Built for FDA pathways.",
+  metadataBase: new URL("https://www.theultra.ai"),
+  title: "UltraAI",
+  description,
+  openGraph: {
+    title: "UltraAI",
+    description,
+    url: "https://www.theultra.ai",
+    siteName: "UltraAI",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F3F5F6",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -42,12 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth overflow-x-hidden">
-      <body
-        className={`${alliance.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
-      >
-        {children}
-      </body>
+    <html lang="en" className={`${spectral.variable} ${hanken.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
